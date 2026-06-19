@@ -1,0 +1,354 @@
+:root {
+    --bg-top: #f5f4f0;
+    --bg-bottom: #e5e1d7; 
+    --navy-blue: #0b2240; 
+    --text-dark: #1c2833;
+    --card-bg: #ffffff;
+    
+    --circle-man: #7c8d9c;
+    --circle-woman: #c99393;
+    --circle-payment: #9cb09c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+body {
+    background-color: var(--bg-top);
+    color: var(--text-dark);
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 480px;
+    width: 100%;
+    background: var(--bg-top);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header */
+/* Header */
+.header {
+    text-align: center;
+    padding: 30px 20px 20px 20px; /* Reducimos levemente el padding para compensar el espacio del PNG */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.logo {
+    width: 100%;
+    max-width: 200px; /* Controla aquí qué tan grande quieres que se vea el logo en pantalla */
+    height: auto;
+    object-fit: contain; /* Evita que el PNG se deforme o estire */
+    margin-bottom: 12px;
+    filter: drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.05)); /* Le da un realce finísimo al fondo transparente */
+}
+
+.tagline-elegante {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+    font-style: italic;
+    color: #4a4a4a;
+    letter-spacing: 0.3px;
+    position: relative;
+    display: inline-block;
+    padding: 0 10px;
+}
+
+/* Sección de Botones con Micro-Interacciones */
+.main-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 10px 20px 30px 20px;
+}
+
+.card-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    background-color: #ffffff;
+    border: 1px solid #e5dfd3;
+    border-radius: 20px;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+}
+
+.card-btn:active {
+    transform: scale(0.96);
+    background-color: #fcfbfa;
+    border-color: #c9c2b3;
+    box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.04);
+}
+
+.card-btn-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.icon-circle {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #ffffff;
+    font-size: 1.5rem;
+    transition: transform 0.2s ease;
+}
+
+.card-btn:active .icon-circle {
+    transform: scale(1.08);
+}
+
+.icon-circle.man { background-color: var(--circle-man); }
+.icon-circle.woman { background-color: var(--circle-woman); }
+.icon-circle.pay { background-color: var(--circle-payment); }
+
+.btn-text-wrapper {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.btn-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 2px;
+    letter-spacing: -0.2px;
+}
+
+.btn-subtitle {
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: #7f8c8d;
+}
+
+.arrow-icon {
+    font-size: 0.9rem;
+    color: #b2bec3;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.card-btn:active .arrow-icon {
+    transform: translateX(4px);
+    color: var(--navy-blue);
+}
+
+/* Sección de Métodos de Pago (INTACTA) */
+.payments-section {
+    background-color: var(--bg-bottom);
+    padding: 30px 20px;
+    flex-grow: 1;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--navy-blue);
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.payments-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.payment-card-box {
+    background-color: #ffffff;
+    border-radius: 18px;
+    padding: 22px 20px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+}
+
+.payment-card-box h4 {
+    font-size: 1.1rem;
+    color: var(--navy-blue);
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.payment-card-box h5 {
+    font-size: 0.95rem;
+    color: var(--navy-blue);
+    font-weight: 500;
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+}
+
+.payment-modes-row {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 25px;
+    background-color: #f8f7f5;
+    padding: 12px;
+    border-radius: 12px;
+}
+
+.mode-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.mode-icon {
+    font-size: 1.4rem;
+    color: var(--navy-blue);
+}
+
+.mode-item span {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--navy-blue);
+}
+
+.datalink-wrapper {
+    border-top: 1px dashed #e0dbd1;
+    padding-top: 15px;
+}
+
+.secure-text {
+    font-size: 0.7rem;
+    color: #555;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.datalink-brand {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #0d3b66;
+}
+
+.sub-brand {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: #666;
+}
+
+.bank-details-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    background-color: #f8f7f5;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.bank-brand-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 40%;
+}
+
+.bank-icon-visual {
+    font-size: 1.6rem;
+    color: #eec110; 
+    margin-bottom: 4px;
+}
+
+.bank-name {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--navy-blue);
+}
+
+.vertical-line {
+    width: 2px;
+    height: 50px;
+    background-color: var(--navy-blue);
+}
+
+.account-info-block {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    width: 55%;
+}
+
+.acc-type {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #0056b3;
+}
+
+.acc-number {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #000;
+    margin: 2px 0;
+}
+
+.acc-owner {
+    font-size: 0.8rem;
+    color: #444;
+}
+
+.discount-banner {
+    border-top: 1px dashed #e0dbd1;
+    padding-top: 15px;
+}
+
+.badge-10 {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #0d3b66;
+    display: inline-block;
+    margin-bottom: 4px;
+}
+
+.discount-desc {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #444;
+}
+
+/* Footer */
+.footer {
+    background-color: #38322c;
+    text-align: center;
+    padding: 22px 20px;
+}
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    margin-bottom: 10px;
+}
+
+.contact-links a {
+    color: #e5e1d7;
+    font-size: 1.4rem;
+}
+
+.copyright {
+    font-size: 0.7rem;
+    color: #9e9386;
+}
